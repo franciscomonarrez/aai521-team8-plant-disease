@@ -150,7 +150,7 @@ Both fully trained models are nearly perfect on PlantVillage, but on PlantDoc fi
 
 ## Using the trained models
 
-Evaluation does not require retraining. Every run in `My Drive/aai521-team8/runs/<run>/` contains `best.pt` and `predictions/`, so most analysis needs only pandas and scikit-learn on a CPU runtime:
+Evaluation does not require retraining. [EVALUATION.md](EVALUATION.md) is the full guide: Drive access, file formats, metric conventions and suggested analyses. Every run in `My Drive/aai521-team8/runs/<run>/` contains `best.pt` and `predictions/`, so most analysis needs only pandas and scikit-learn on a CPU runtime:
 
 ```python
 import numpy as np
