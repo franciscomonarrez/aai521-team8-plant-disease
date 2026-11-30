@@ -76,7 +76,7 @@ from src.predict import load_model_from_checkpoint, pick_device
 
 model, checkpoint = load_model_from_checkpoint(f"{ROOT}/runs/resnet50_seed0/best.pt", pick_device())
 transform = build_transforms("test")  # resize 256, center crop 224, ImageNet normalization
-# Grad-CAM target layer: model.layer4 for ResNet50, model.features[-1] for the scratch CNN
+# Grad-CAM target layer: model.layer4 for ResNet50, model.features[-1][3] (last convolution) for the scratch CNN
 ```
 
 `python -m src.predict --checkpoint <run>/best.pt` rescores a checkpoint and rewrites its prediction files.
