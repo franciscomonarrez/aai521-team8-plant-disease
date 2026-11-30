@@ -136,6 +136,18 @@ Both use AdamW (weight decay 0.05, none on biases and batch-norm weights), a one
 
 `predictions/<split>.csv` has one row per image with the true and predicted label and all 38 logits (`logit_00` to `logit_37`, in the order of `src/data/labels.py`). PlantDoc is scored twice in `metrics.json`. `plantdoc` lets the model pick any of the 38 classes. `plantdoc_27` restricts it to the 27 classes PlantDoc contains. `results/` holds the aggregated tables, which are committed; checkpoints and per-image predictions stay on Drive.
 
+## Results
+
+Macro-F1, mean ± standard deviation over three seeds (one seed for the linear probe). All runs were trained on a Colab L4 GPU, about 90 GPU-minutes in total.
+
+| Model | PlantVillage test | PlantDoc (38 classes) | PlantDoc (27 classes) |
+| --- | --- | --- | --- |
+| Scratch CNN | 0.990 ± 0.001 | 0.141 ± 0.005 | 0.146 ± 0.003 |
+| ResNet50, full fine-tune | 0.992 ± 0.001 | 0.267 ± 0.006 | 0.276 ± 0.007 |
+| ResNet50, linear probe | 0.926 | 0.213 | 0.228 |
+
+Both fully trained models are nearly perfect on PlantVillage, but on PlantDoc field photos they drop to 0.14 and 0.27. ImageNet pretraining roughly doubles the field score. A frozen ImageNet backbone (linear probe) is weaker on lab photos but still beats the scratch CNN in the field. On PlantDoc, even ResNet50 names the right crop for only 48% of images. Full tables, with accuracy, balanced accuracy, top-5 and crop accuracy, are in `results/summary.md` and `results/runs.csv`. Per-epoch curves are in `figures/training_curves.png`.
+
 ## Using the trained models
 
 Evaluation does not require retraining. Every run in `My Drive/aai521-team8/runs/<run>/` contains `best.pt` and `predictions/`, so most analysis needs only pandas and scikit-learn on a CPU runtime:
